@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>InternMatch AI - Internship Skill Matcher</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef3ff;
+    color:#172033;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app{
+    min-height:100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.step{
+    font-size:14px;
+    background:rgba(255,255,255,.2);
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-container{
+    background:white;
+    padding:15px 7%;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:8.33%;
+    background:#2563eb;
+    transition:.4s;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    display:none;
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.page.active{
+    display:block;
+    animation:show .4s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-bottom:25px;
+    line-height:1.6;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero-icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:45px;
+    color:#1d4ed8;
+}
+
+.hero p{
+    max-width:700px;
+    margin:20px auto;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* =========================
+   FORM
+========================= */
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:15px;
+    margin-bottom:7px;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563eb;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:25px;
+}
+
+.btn{
+    border:none;
+    padding:14px 25px;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.next{
+    background:#2563eb;
+    color:white;
+}
+
+.next:hover{
+    background:#1d4ed8;
+}
+
+.back{
+    background:#e5e7eb;
+    color:#172033;
+}
+
+.start{
+    background:#7c3aed;
+    color:white;
+    padding:16px 35px;
+    font-size:17px;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.option{
+    padding:18px;
+    border:2px solid #e5e7eb;
+    border-radius:15px;
+    cursor:pointer;
+    background:#fff;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#93c5fd;
+}
+
+.option.selected{
+    background:#dbeafe;
+    border-color:#2563eb;
+    color:#1d4ed8;
+    font-weight:bold;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat{
+    padding:25px;
+    border-radius:18px;
+    color:white;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.stat h3{
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+/* =========================
+   JOB
+========================= */
+
+.job{
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    background:white;
+}
+
+.company{
+    font-size:22px;
+    font-weight:bold;
+    color:#1e3a8a;
+}
+
+.role{
+    margin:8px 0;
+    color:#475569;
+}
+
+.salary{
+    color:#059669;
+    font-weight:bold;
+    font-size:18px;
+    margin:10px 0;
+}
+
+.match{
+    display:inline-block;
+    background:#dcfce7;
+    color:#15803d;
+    padding:7px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* =========================
+   SKILL BAR
+========================= */
+
+.skill-row{
+    margin:20px 0;
+}
+
+.skill-title{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+}
+
+.bar{
+    height:12px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:left;
+}
+
+th{
+    background:#eff6ff;
+}
+
+/* =========================
+   ROADMAP
+========================= */
+
+.roadmap{
+    border-left:4px solid #2563eb;
+    padding-left:25px;
+}
+
+.road{
+    margin-bottom:30px;
+    position:relative;
+}
+
+.road:before{
+    content:"";
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:#2563eb;
+    position:absolute;
+    left:-34px;
+    top:3px;
+}
+
+.road h3{
+    color:#1d4ed8;
+    margin-bottom:7px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.final-box{
+    text-align:center;
+    background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+    color:white;
+    padding:40px;
+    border-radius:20px;
+}
+
+.final-box h1{
+    color:white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    h1{
+        font-size:27px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .header{
+        padding:18px;
+    }
+
+    .page{
+        margin:20px auto;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo">
+        🚀 InternMatch AI
+    </div>
+
+    <div class="step" id="stepText">
+        Step 1 of 12
+    </div>
+
+</div>
+
+
+<!-- PROGRESS -->
+
+<div class="progress-container">
+
+    <div class="progress">
+
+        <div
+            class="progress-bar"
+            id="progressBar">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     PAGE 1
+========================================= -->
+
+<section class="page active" id="page1">
+
+    <div class="card hero">
+
+        <div class="hero-icon">
+            🚀
+        </div>
+
+        <h1>
+            Internship Skill Matcher
+        </h1>
+
+        <p>
+            Discover the best internship and MNC career opportunities
+            based on your skills, interests and career goals.
+        </p>
+
+        <button
+            class="btn start"
+            onclick="nextPage()">
+
+            Start Your Career Journey →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 2
+========================================= -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <h1>🔐 Login</h1>
+
+        <p class="subtitle">
+            Login to create your personalized internship profile.
+        </p>
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="student@gmail.com">
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password">
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="login()">
+
+                Login & Continue →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 3
+========================================= -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <h1>👤 Student Profile</h1>
+
+        <p class="subtitle">
+            Tell us about yourself.
+        </p>
+
+        <label>Full Name</label>
+
+        <input
+            id="name"
+            placeholder="Enter your name">
+
+        <label>College / University</label>
+
+        <input
+            id="college"
+            placeholder="Enter college name">
+
+        <label>Degree</label>
+
+        <select id="degree">
+
+            <option value="">
+                Select Degree
+            </option>
+
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>B.Sc</option>
+            <option>MCA</option>
+            <option>MBA</option>
+
+        </select>
+
+        <label>Graduation Year</label>
+
+        <select>
+
+            <option>2026</option>
+            <option>2027</option>
+            <option>2028</option>
+            <option>2029</option>
+
+        </select>
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="validateProfile()">
+
+                Save & Continue →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 4
+========================================= -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <h1>🧠 Skill Selection</h1>
+
+        <p class="subtitle">
+            Select the skills you currently know.
+        </p>
+
+        <div class="options">
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                💻 HTML
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🎨 CSS
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                ⚡ JavaScript
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🐍 Python
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                ☕ Java
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                ⚛️ React
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🗄️ SQL
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                ☁️ AWS
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🤖 Machine Learning
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                📊 Data Analysis
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🔧 Git & GitHub
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🧩 Problem Solving
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="validateSelection(4)">
+
+                Continue →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 5
+========================================= -->
+
+<section class="page" id="page5">
+
+    <div class="card">
+
+        <h1>🎯 Interest Selection</h1>
+
+        <p class="subtitle">
+            What type of career are you interested in?
+        </p>
+
+        <div class="options">
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                💻 Web Development
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🤖 Artificial Intelligence
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                📊 Data Science
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                ☁️ Cloud Computing
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🔐 Cyber Security
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                📱 App Development
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                🎨 UI/UX
+            </div>
+
+            <div class="option"
+                 onclick="selectOption(this)">
+                💼 Business
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="validateSelection(5)">
+
+                Find My Career →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 6
+========================================= -->
+
+<section class="page" id="page6">
+
+    <div class="card">
+
+        <h1>📊 Skill Analysis</h1>
+
+        <p class="subtitle">
+            AI analysis of your current skill profile.
+        </p>
+
+        <div class="skill-row">
+
+            <div class="skill-title">
+
+                <span>Programming</span>
+                <strong>82%</strong>
+
+            </div>
+
+            <div class="bar">
+                <div
+                    class="fill"
+                    style="width:82%">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-row">
+
+            <div class="skill-title">
+
+                <span>Web Development</span>
+                <strong>88%</strong>
+
+            </div>
+
+            <div class="bar">
+                <div
+                    class="fill"
+                    style="width:88%">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-row">
+
+            <div class="skill-title">
+
+                <span>Database</span>
+                <strong>65%</strong>
+
+            </div>
+
+            <div class="bar">
+                <div
+                    class="fill"
+                    style="width:65%">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-row">
+
+            <div class="skill-title">
+
+                <span>Problem Solving</span>
+                <strong>78%</strong>
+
+            </div>
+
+            <div class="bar">
+                <div
+                    class="fill"
+                    style="width:78%">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <h3>78%</h3>
+
+                <p>
+                    Overall Skill Score
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3>94%</h3>
+
+                <p>
+                    Career Compatibility
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="nextPage()">
+
+                View Internships →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 7
+========================================= -->
+
+<section class="page" id="page7">
+
+    <h1>💼 Internship Matcher</h1>
+
+    <p class="subtitle">
+        Best internship opportunities based on your profile.
+    </p>
+
+
+    <div class="job">
+
+        <div class="company">
+            🔵 Google
+        </div>
+
+        <div class="role">
+            Software Engineering Intern
+        </div>
+
+        <div class="salary">
+            💰 ₹70,000 – ₹1,20,000 / month
+        </div>
+
+        <span class="match">
+            94% Match
+        </span>
+
+        <p style="margin-top:12px">
+            Skills: Python • DSA • Algorithms • Git
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟦 Microsoft
+        </div>
+
+        <div class="role">
+            Software Developer Intern
+        </div>
+
+        <div class="salary">
+            💰 ₹60,000 – ₹1,10,000 / month
+        </div>
+
+        <span class="match">
+            91% Match
+        </span>
+
+        <p style="margin-top:12px">
+            Skills: C++ • Azure • DSA
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟧 Amazon
+        </div>
+
+        <div class="role">
+            Cloud Engineering Intern
+        </div>
+
+        <div class="salary">
+            💰 ₹50,000 – ₹95,000 / month
+        </div>
+
+        <span class="match">
+            89% Match
+        </span>
+
+        <p style="margin-top:12px">
+            Skills: AWS • Java • Cloud
+        </p>
+
+    </div>
+
+
+    <div class="buttons">
+
+        <button
+            class="btn back"
+            onclick="previousPage()">
+
+            ← Back
+
+        </button>
+
+        <button
+            class="btn next"
+            onclick="nextPage()">
+
+            Check Skill Gap →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 8
+========================================= -->
+
+<section class="page" id="page8">
+
+    <div class="card">
+
+        <h1>📚 Skill Gap Analysis</h1>
+
+        <p class="subtitle">
+            These skills can improve your chances of getting selected by
+            top companies.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Skill</th>
+                <th>Your Level</th>
+                <th>Required</th>
+                <th>Priority</th>
+            </tr>
+
+            <tr>
+                <td>Data Structures</td>
+                <td>60%</td>
+                <td>90%</td>
+                <td>🔥 High</td>
+            </tr>
+
+            <tr>
+                <td>System Design</td>
+                <td>35%</td>
+                <td>75%</td>
+                <td>🔥 High</td>
+            </tr>
+
+            <tr>
+                <td>AWS / Cloud</td>
+                <td>50%</td>
+                <td>75%</td>
+                <td>⚡ Medium</td>
+            </tr>
+
+            <tr>
+                <td>Git & GitHub</td>
+                <td>70%</td>
+                <td>85%</td>
+                <td>⚡ Medium</td>
+            </tr>
+
+        </table>
+
+
+        <div class="card"
+             style="background:#eff6ff;margin-top:25px">
+
+            <h2>💡 AI Recommendation</h2>
+
+            <p>
+                Focus on Data Structures, System Design and Cloud Computing.
+                Building 2–3 real-world projects will significantly improve
+                your internship profile.
+            </p>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="nextPage()">
+
+                Find MNC Jobs →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 9
+========================================= -->
+
+<section class="page" id="page9">
+
+    <h1>🏢 MNC Job Matcher</h1>
+
+    <p class="subtitle">
+        Top MNC opportunities matching your skills.
+    </p>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟦 Google
+        </div>
+
+        <div class="role">
+            Software Engineer
+        </div>
+
+        <div class="salary">
+            ₹18 LPA – ₹45 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 96% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Bengaluru • Software Engineering • AI • Cloud
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟦 Microsoft
+        </div>
+
+        <div class="role">
+            Software Engineer
+        </div>
+
+        <div class="salary">
+            ₹16 LPA – ₹38 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 94% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Hyderabad • Azure • Software Engineering
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟧 Amazon
+        </div>
+
+        <div class="role">
+            SDE / Cloud Engineer
+        </div>
+
+        <div class="salary">
+            ₹14 LPA – ₹35 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 91% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Bengaluru • AWS • Cloud • Java
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟪 IBM
+        </div>
+
+        <div class="role">
+            AI / Data Engineer
+        </div>
+
+        <div class="salary">
+            ₹9 LPA – ₹24 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 88% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Pune • AI • Data • Python
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟥 TCS
+        </div>
+
+        <div class="role">
+            Software Developer
+        </div>
+
+        <div class="salary">
+            ₹4.5 LPA – ₹12 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 87% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Chennai • Java • Web Development
+        </p>
+
+    </div>
+
+
+    <div class="job">
+
+        <div class="company">
+            🟨 Infosys
+        </div>
+
+        <div class="role">
+            Technology Analyst
+        </div>
+
+        <div class="salary">
+            ₹5 LPA – ₹14 LPA
+        </div>
+
+        <span class="match">
+            ⭐ 85% Match
+        </span>
+
+        <p style="margin-top:10px">
+            Bengaluru • Technology • Cloud
+        </p>
+
+    </div>
+
+
+    <div class="buttons">
+
+        <button
+            class="btn back"
+            onclick="previousPage()">
+
+            ← Back
+
+        </button>
+
+        <button
+            class="btn next"
+            onclick="nextPage()">
+
+            Estimate Salary →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 10
+========================================= -->
+
+<section class="page" id="page10">
+
+    <div class="card">
+
+        <h1>💰 Salary Estimator</h1>
+
+        <p class="subtitle">
+            Estimate your potential salary according to your skill level.
+        </p>
+
+
+        <label>Experience</label>
+
+        <select id="experience">
+
+            <option value="0">
+                Fresher
+            </option>
+
+            <option value="1">
+                1 Year
+            </option>
+
+            <option value="2">
+                2 Years
+            </option>
+
+            <option value="3">
+                3+ Years
+            </option>
+
+        </select>
+
+
+        <label>Skill Level</label>
+
+        <select id="level">
+
+            <option value="1">
+                Beginner
+            </option>
+
+            <option value="2">
+                Intermediate
+            </option>
+
+            <option value="3">
+                Advanced
+            </option>
+
+        </select>
+
+
+        <button
+            class="btn next"
+            onclick="calculateSalary()">
+
+            Calculate Salary
+
+        </button>
+
+
+        <div
+            id="salaryResult"
+            style="
+                margin-top:25px;
+                text-align:center;
+                padding:25px;
+                background:#ecfdf5;
+                border-radius:15px;
+            ">
+
+            <h2>
+                Estimated Salary
+            </h2>
+
+            <h1
+                id="salary"
+                style="color:#059669">
+
+                ₹8 – ₹12 LPA
+
+            </h1>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="nextPage()">
+
+                View Career Roadmap →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 11
+========================================= -->
+
+<section class="page" id="page11">
+
+    <div class="card">
+
+        <h1>🚀 Career Roadmap</h1>
+
+        <p class="subtitle">
+            Your six-month journey toward an MNC-ready profile.
+        </p>
+
+
+        <div class="roadmap">
+
+            <div class="road">
+
+                <h3>
+                    Month 1 — Foundation 🧱
+                </h3>
+
+                <p>
+                    Strengthen programming, HTML, CSS, JavaScript,
+                    Git and GitHub.
+                </p>
+
+            </div>
+
+
+            <div class="road">
+
+                <h3>
+                    Month 2 — DSA 🧠
+                </h3>
+
+                <p>
+                    Learn arrays, strings, linked lists, stacks,
+                    queues, trees and sorting algorithms.
+                </p>
+
+            </div>
+
+
+            <div class="road">
+
+                <h3>
+                    Month 3 — Projects 💻
+                </h3>
+
+                <p>
+                    Build three real-world projects and upload them
+                    to GitHub.
+                </p>
+
+            </div>
+
+
+            <div class="road">
+
+                <h3>
+                    Month 4 — Cloud ☁️
+                </h3>
+
+                <p>
+                    Learn AWS, APIs, databases and basic system design.
+                </p>
+
+            </div>
+
+
+            <div class="road">
+
+                <h3>
+                    Month 5 — Interview 🎤
+                </h3>
+
+                <p>
+                    Practice DSA, aptitude, technical interviews
+                    and communication.
+                </p>
+
+            </div>
+
+
+            <div class="road">
+
+                <h3>
+                    Month 6 — Apply 🏢
+                </h3>
+
+                <p>
+                    Apply for internships and graduate roles at
+                    leading MNCs.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn back"
+                onclick="previousPage()">
+
+                ← Back
+
+            </button>
+
+            <button
+                class="btn next"
+                onclick="nextPage()">
+
+                Final Dashboard →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PAGE 12
+========================================= -->
+
+<section class="page" id="page12">
+
+    <div class="final-box">
+
+        <h1>
+            🎉 Your Career Dashboard
+        </h1>
+
+        <p style="margin:15px 0">
+            Congratulations! Your internship matching analysis is complete.
+        </p>
+
+    </div>
+
+
+    <div class="stats" style="margin-top:25px">
+
+        <div class="stat">
+
+            <h3>
+                78%
+            </h3>
+
+            <p>
+                Overall Skill Score
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>
+                94%
+            </h3>
+
+            <p>
+                Best Internship Match
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>
+                96%
+            </h3>
+
+            <p>
+                Best MNC Match
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3>
+                6 Months
+            </h3>
+
+            <p>
+                Career Roadmap
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="card" style="margin-top:25px">
+
+        <h2>
+            🏆 Your Top MNC Targets
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>
+                    Company
+                </th>
+
+                <th>
+                    Role
+                </th>
+
+                <th>
+                    Match
+                </th>
+
+                <th>
+                    Salary
+                </th>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Google
+                </td>
+
+                <td>
+                    Software Engineer
+                </td>
+
+                <td>
+                    96%
+                </td>
+
+                <td>
+                    ₹18–45 LPA
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Microsoft
+                </td>
+
+                <td>
+                    Software Engineer
+                </td>
+
+                <td>
+                    94%
+                </td>
+
+                <td>
+                    ₹16–38 LPA
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    Amazon
+                </td>
+
+                <td>
+                    Cloud Engineer
+                </td>
+
+                <td>
+                    91%
+                </td>
+
+                <td>
+                    ₹14–35 LPA
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    IBM
+                </td>
+
+                <td>
+                    AI / Data Engineer
+                </td>
+
+                <td>
+                    88%
+                </td>
+
+                <td>
+                    ₹9–24 LPA
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            🤖 AI Career Recommendation
+        </h2>
+
+        <p style="line-height:1.8">
+
+            Based on your selected skills and interests,
+            <strong>Software Engineering + Cloud Computing</strong>
+            is your recommended career path.
+
+            Your strongest areas are Web Development and Programming.
+
+            Your highest-priority improvements are Data Structures,
+            System Design and Cloud Computing.
+
+            Complete your roadmap, build projects and start applying
+            to internships and MNC opportunities.
+
+        </p>
+
+    </div>
+
+
+    <div class="card"
+         style="
+            text-align:center;
+            background:#eff6ff;
+         ">
+
+        <h2>
+            🚀 Learn → Build → Practice → Apply → Get Hired
+        </h2>
+
+        <button
+            class="btn next"
+            onclick="goToPage(1)"
+            style="margin-top:20px">
+
+            Start Again
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+/* =========================================
+   CURRENT PAGE
+========================================= */
+
+let currentPage = 1;
+
+const totalPages = 12;
+
+
+/* =========================================
+   SHOW PAGE
+========================================= */
+
+function goToPage(pageNumber){
+
+    if(pageNumber < 1){
+        pageNumber = 1;
+    }
+
+    if(pageNumber > totalPages){
+        pageNumber = totalPages;
+    }
+
+    currentPage = pageNumber;
+
+
+    /* Hide all pages */
+
+    for(let i=1;i<=totalPages;i++){
+
+        const page =
+            document.getElementById("page"+i);
+
+        if(page){
+            page.classList.remove("active");
+        }
+
+    }
+
+
+    /* Show current page */
+
+    const current =
+        document.getElementById("page"+currentPage);
+
+    if(current){
+        current.classList.add("active");
+    }
+
+
+    /* Progress */
+
+    const percentage =
+        (currentPage / totalPages) * 100;
+
+    document.getElementById("progressBar")
+        .style.width = percentage + "%";
+
+
+    /* Step text */
+
+    document.getElementById("stepText")
+        .innerText =
+        "Step " +
+        currentPage +
+        " of " +
+        totalPages;
+
+
+    /* Scroll top */
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================
+   NEXT
+========================================= */
+
+function nextPage(){
+
+    if(currentPage < totalPages){
+
+        goToPage(currentPage + 1);
+
+    }
+
+}
+
+
+/* =========================================
+   PREVIOUS
+========================================= */
+
+function previousPage(){
+
+    if(currentPage > 1){
+
+        goToPage(currentPage - 1);
+
+    }
+
+}
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+function login(){
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+
+    if(email === "" || password === ""){
+
+        alert(
+            "Please enter email and password."
+        );
+
+        return;
+
+    }
+
+
+    nextPage();
+
+}
+
+
+/* =========================================
+   PROFILE VALIDATION
+========================================= */
+
+function validateProfile(){
+
+    const name =
+        document.getElementById("name").value;
+
+    const college =
+        document.getElementById("college").value;
+
+    const degree =
+        document.getElementById("degree").value;
+
+
+    if(
+        name === "" ||
+        college === "" ||
+        degree === ""
+    ){
+
+        alert(
+            "Please complete your student profile."
+        );
+
+        return;
+
+    }
+
+
+    nextPage();
+
+}
+
+
+/* =========================================
+   OPTION SELECTION
+========================================= */
+
+function selectOption(element){
+
+    element.classList.toggle("selected");
+
+}
+
+
+/* =========================================
+   VALIDATE SELECTION
+========================================= */
+
+function validateSelection(page){
+
+    const current =
+        document.getElementById("page"+page);
+
+    const selected =
+        current.querySelectorAll(
+            ".option.selected"
+        );
+
+
+    if(selected.length === 0){
+
+        alert(
+            "Please select at least one option."
+        );
+
+        return;
+
+    }
+
+
+    nextPage();
+
+}
+
+
+/* =========================================
+   SALARY CALCULATOR
+========================================= */
+
+function calculateSalary(){
+
+    const experience =
+        Number(
+            document.getElementById("experience").value
+        );
+
+    const level =
+        Number(
+            document.getElementById("level").value
+        );
+
+
+    let minimum = 5;
+
+    let maximum = 9;
+
+
+    /* Experience */
+
+    minimum += experience * 2;
+
+    maximum += experience * 4;
+
+
+    /* Skill */
+
+    if(level === 2){
+
+        minimum += 2;
+
+        maximum += 4;
+
+    }
+
+
+    if(level === 3){
+
+        minimum += 5;
+
+        maximum += 9;
+
+    }
+
+
+    document.getElementById("salary")
+        .innerText =
+        "₹" +
+        minimum +
+        " – ₹" +
+        maximum +
+        " LPA";
+
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+goToPage(1);
+
+</script>
+
+</body>
+</html>
