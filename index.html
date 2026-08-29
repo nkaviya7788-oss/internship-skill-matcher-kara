@@ -1,0 +1,2362 @@
+Absolutely — below is a complete 12-page Internship Skill Matcher project in ONE HTML file. Save it as index.html and open it in your browser.
+
+It includes the full flow, modern UI, JavaScript matching logic, salary estimator, skill-gap analysis, MNC matcher, career roadmap, and final dashboard.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternMatch - Internship Skill Matcher</title>
+
+<style>
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    height: 70px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #4f46e5;
+}
+
+.logo span {
+    color: #111827;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links button {
+    background: transparent;
+    padding: 10px 14px;
+    color: #4b5563;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.nav-links button:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.login-nav {
+    background: #4f46e5 !important;
+    color: white !important;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.hero h1 span {
+    color: #4f46e5;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #6b7280;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.primary-btn {
+    background: #4f46e5;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: #4338ca;
+}
+
+.secondary-btn {
+    background: white;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.hero-card {
+    width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(79,70,229,0.15);
+}
+
+.hero-card h3 {
+    margin-bottom: 20px;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#4f46e5 0 85%, #e5e7eb 85% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.score-circle-inner {
+    width: 115px;
+    height: 115px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+/* =========================
+   PAGE CONTAINER
+========================= */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-title h2 {
+    font-size: 35px;
+    color: #111827;
+}
+
+.page-title p {
+    color: #6b7280;
+    margin-top: 8px;
+}
+
+/* =========================
+   FORMS
+========================= */
+.form-card {
+    background: white;
+    padding: 35px;
+    max-width: 750px;
+    margin: auto;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #4f46e5;
+}
+
+/* =========================
+   SKILL CARDS
+========================= */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 2px solid #e5e7eb;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.skill-card:hover {
+    border-color: #818cf8;
+}
+
+.skill-card.selected {
+    background: #eef2ff;
+    border-color: #4f46e5;
+    color: #4338ca;
+}
+
+.skill-card input {
+    display: none;
+}
+
+.skill-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin: 4px 2px;
+}
+
+.match-score {
+    font-size: 30px;
+    font-weight: 800;
+    color: #16a34a;
+    margin: 12px 0;
+}
+
+/* =========================
+   ANALYSIS
+========================= */
+.analysis-box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.06);
+}
+
+.skill-row {
+    margin: 18px 0;
+}
+
+.skill-row-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.progress {
+    height: 11px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    border-radius: 20px;
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: #4f46e5;
+    margin: 8px;
+}
+
+/* =========================
+   ROADMAP
+========================= */
+.roadmap {
+    max-width: 800px;
+    margin: auto;
+}
+
+.road-step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.road-number {
+    min-width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.road-content {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    flex: 1;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.road-content p {
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+.dashboard-header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    margin-bottom: 8px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.dash-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.dash-card h3 {
+    margin-bottom: 18px;
+}
+
+.salary {
+    font-size: 35px;
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* =========================
+   ALERTS
+========================= */
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.alert.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+<nav class="navbar">
+    <div class="logo">Intern<span>Match</span></div>
+
+    <div class="nav-links">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('profile')">Profile</button>
+        <button onclick="showPage('skills')">Skills</button>
+        <button onclick="showPage('analysis')">Analysis</button>
+        <button onclick="showPage('internship')">Internships</button>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+    </div>
+
+    <button class="login-nav primary-btn" onclick="showPage('login')">
+        Login
+    </button>
+</nav>
+
+
+<!-- =========================================================
+     1. HOME
+========================================================= -->
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <span class="badge">🚀 Smart Career Platform</span>
+
+            <h1>
+                Find Your
+                <span>Perfect Internship</span>
+                With Your Skills
+            </h1>
+
+            <p>
+                Internship Skill Matcher analyzes your skills and interests,
+                recommends suitable internships, identifies your skill gaps,
+                estimates salary and creates a personalized career roadmap.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="showPage('login')">
+                    Get Started →
+                </button>
+
+                <button class="secondary-btn" onclick="showPage('analysis')">
+                    Explore Platform
+                </button>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <h3>🎯 Your Career Match</h3>
+
+            <div class="score-circle">
+                <div class="score-circle-inner">
+                    85%
+                </div>
+            </div>
+
+            <h3 style="text-align:center;">
+                Excellent Match!
+            </h3>
+
+            <p style="text-align:center;color:#6b7280;">
+                Frontend Developer Internship
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 InternMatch | Internship Skill Matcher
+    </footer>
+
+</section>
+
+
+<!-- =========================================================
+     2. LOGIN
+========================================================= -->
+<section id="login" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>🔐 Student Login</h2>
+            <p>Login to continue your career journey</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail"
+                       placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password"
+                       placeholder="Enter password">
+            </div>
+
+            <button class="primary-btn"
+                    style="width:100%"
+                    onclick="loginUser()">
+                Login →
+            </button>
+
+            <p style="text-align:center;margin-top:20px;color:#6b7280;">
+                New student? Your profile will be created automatically.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     3. STUDENT PROFILE
+========================================================= -->
+<section id="profile" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>👤 Student Profile</h2>
+            <p>Tell us about yourself</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input id="name" placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input id="email" type="email"
+                           placeholder="Email">
+                </div>
+
+                <div class="form-group">
+                    <label>College Name</label>
+                    <input id="college"
+                           placeholder="College name">
+                </div>
+
+                <div class="form-group">
+                    <label>Degree</label>
+
+                    <select id="degree">
+                        <option>B.Tech</option>
+                        <option>B.E</option>
+                        <option>B.Sc</option>
+                        <option>BCA</option>
+                        <option>MCA</option>
+                        <option>M.Tech</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select id="department">
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Electronics</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>Data Science</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Year</label>
+
+                    <select id="year">
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>CGPA</label>
+                    <input id="cgpa"
+                           type="number"
+                           step="0.1"
+                           placeholder="8.5">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input id="location"
+                           placeholder="Chennai">
+                </div>
+
+            </div>
+
+            <button class="primary-btn"
+                    onclick="saveProfile()">
+                Save Profile →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     4. SKILL SELECTION
+========================================================= -->
+<section id="skills" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>🧠 Skill Selection</h2>
+            <p>Select the skills you currently know</p>
+        </div>
+
+        <h3 style="margin-bottom:20px;">Technical Skills</h3>
+
+        <div class="skill-grid">
+
+            <label class="skill-card">
+                <input type="checkbox" value="HTML">
+                <div class="skill-icon">🌐</div>
+                HTML
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="CSS">
+                <div class="skill-icon">🎨</div>
+                CSS
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="JavaScript">
+                <div class="skill-icon">⚡</div>
+                JavaScript
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Python">
+                <div class="skill-icon">🐍</div>
+                Python
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Java">
+                <div class="skill-icon">☕</div>
+                Java
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="C++">
+                <div class="skill-icon">💻</div>
+                C++
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="SQL">
+                <div class="skill-icon">🗄️</div>
+                SQL
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="React">
+                <div class="skill-icon">⚛️</div>
+                React
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Node.js">
+                <div class="skill-icon">🟢</div>
+                Node.js
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Git">
+                <div class="skill-icon">🔧</div>
+                Git
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Machine Learning">
+                <div class="skill-icon">🤖</div>
+                Machine Learning
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Data Analysis">
+                <div class="skill-icon">📊</div>
+                Data Analysis
+            </label>
+
+        </div>
+
+        <br>
+
+        <h3 style="margin-bottom:20px;">Soft Skills</h3>
+
+        <div class="skill-grid">
+
+            <label class="skill-card">
+                <input type="checkbox" value="Communication">
+                <div class="skill-icon">🗣️</div>
+                Communication
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Teamwork">
+                <div class="skill-icon">🤝</div>
+                Teamwork
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Leadership">
+                <div class="skill-icon">👑</div>
+                Leadership
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Problem Solving">
+                <div class="skill-icon">🧩</div>
+                Problem Solving
+            </label>
+
+        </div>
+
+        <br>
+
+        <button class="primary-btn"
+                onclick="saveSkills()">
+            Save Skills →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     5. INTEREST SELECTION
+========================================================= -->
+<section id="interests" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>🎯 Career Interests</h2>
+            <p>Select the areas you are interested in</p>
+        </div>
+
+        <div class="skill-grid">
+
+            <label class="skill-card">
+                <input type="checkbox" value="Web Development">
+                <div class="skill-icon">🌐</div>
+                Web Development
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="App Development">
+                <div class="skill-icon">📱</div>
+                App Development
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Data Science">
+                <div class="skill-icon">📊</div>
+                Data Science
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Artificial Intelligence">
+                <div class="skill-icon">🤖</div>
+                Artificial Intelligence
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Cyber Security">
+                <div class="skill-icon">🔐</div>
+                Cyber Security
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Cloud Computing">
+                <div class="skill-icon">☁️</div>
+                Cloud Computing
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="UI UX">
+                <div class="skill-icon">🎨</div>
+                UI/UX Design
+            </label>
+
+            <label class="skill-card">
+                <input type="checkbox" value="Software Testing">
+                <div class="skill-icon">🧪</div>
+                Software Testing
+            </label>
+
+        </div>
+
+        <br>
+
+        <button class="primary-btn"
+                onclick="saveInterests()">
+            Continue to Analysis →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     6. SKILL ANALYSIS
+========================================================= -->
+<section id="analysis" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>📊 Skill Analysis</h2>
+            <p>Your current skill readiness</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-icon">🎯</div>
+                <h3 id="overallScore">0%</h3>
+                <p>Skill Score</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🧠</div>
+                <h3 id="skillCount">0</h3>
+                <p>Skills</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🎯</div>
+                <h3 id="interestCount">0</h3>
+                <p>Interests</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">💼</div>
+                <h3>8+</h3>
+                <p>Matches</p>
+            </div>
+
+        </div>
+
+        <div class="analysis-box">
+
+            <h3>Your Skill Strength</h3>
+
+            <div id="skillAnalysis"></div>
+
+        </div>
+
+        <br>
+
+        <button class="primary-btn"
+                onclick="showPage('internship');generateMatches()">
+            Find Internships →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     7. INTERNSHIP MATCHER
+========================================================= -->
+<section id="internship" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>💼 Internship Matcher</h2>
+            <p>Internships matched with your skills</p>
+        </div>
+
+        <div id="internshipResults" class="cards"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     8. SKILL GAP
+========================================================= -->
+<section id="gap" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>📚 Skill Gap Analysis</h2>
+            <p>Discover which skills you should improve</p>
+        </div>
+
+        <div class="analysis-box">
+
+            <h3>Skills You Already Have</h3>
+
+            <div id="existingSkills"
+                 style="margin:15px 0;"></div>
+
+            <hr>
+
+            <br>
+
+            <h3>Recommended Skills</h3>
+
+            <div id="missingSkills"
+                 style="margin:15px 0;"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     9. MNC JOB MATCHER
+========================================================= -->
+<section id="mnc" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>🏢 MNC Job Matcher</h2>
+            <p>Find companies and jobs matching your profile</p>
+        </div>
+
+        <div id="mncResults" class="cards"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     10. SALARY ESTIMATOR
+========================================================= -->
+<section id="salary" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>💰 Salary Estimator</h2>
+            <p>Estimate your potential entry-level salary</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-group">
+                <label>Career Domain</label>
+
+                <select id="salaryDomain">
+                    <option>Web Development</option>
+                    <option>Data Science</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Cyber Security</option>
+                    <option>Cloud Computing</option>
+                    <option>Software Testing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Experience</label>
+
+                <select id="experience">
+                    <option value="0">Fresher</option>
+                    <option value="1">Internship Experience</option>
+                    <option value="2">1-2 Years</option>
+                </select>
+            </div>
+
+            <button class="primary-btn"
+                    onclick="estimateSalary()">
+                Calculate Salary
+            </button>
+
+            <div id="salaryResult"
+                 style="margin-top:30px;text-align:center;">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     11. CAREER ROADMAP
+========================================================= -->
+<section id="roadmap" class="page">
+
+    <div class="container">
+
+        <div class="page-title">
+            <h2>🚀 Career Roadmap</h2>
+            <p>Your recommended career journey</p>
+        </div>
+
+        <div class="roadmap" id="roadmapContent"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     12. FINAL DASHBOARD
+========================================================= -->
+<section id="dashboard" class="page">
+
+    <div class="container">
+
+        <div class="dashboard-header">
+
+            <h1>
+                Welcome, <span id="dashboardName">Student</span> 👋
+            </h1>
+
+            <p>
+                Here is your personalized career summary.
+            </p>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-icon">📊</div>
+                <h3 id="dashScore">0%</h3>
+                <p>Skill Score</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">💼</div>
+                <h3>92%</h3>
+                <p>Best Internship</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🏢</div>
+                <h3>87%</h3>
+                <p>MNC Match</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">📚</div>
+                <h3 id="dashSkills">0</h3>
+                <p>Your Skills</p>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div>
+
+                <div class="dash-card">
+
+                    <h3>💼 Best Internship Match</h3>
+
+                    <h2>Frontend Developer Intern</h2>
+
+                    <p style="color:#6b7280;margin:10px 0;">
+                        ABC Technologies
+                    </p>
+
+                    <div class="match-score">
+                        92% Match
+                    </div>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">React</span>
+
+                </div>
+
+
+                <div class="dash-card">
+
+                    <h3>📚 Skills to Improve</h3>
+
+                    <div class="alert warning">
+                        ⚠ React
+                    </div>
+
+                    <div class="alert warning">
+                        ⚠ TypeScript
+                    </div>
+
+                    <div class="alert warning">
+                        ⚠ Git
+                    </div>
+
+                </div>
+
+
+                <div class="dash-card">
+
+                    <h3>🚀 Career Progress</h3>
+
+                    <p style="margin-bottom:10px;">
+                        Full Stack Developer
+                    </p>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="width:65%">
+                        </div>
+                    </div>
+
+                    <p style="margin-top:8px;">
+                        65% completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="dash-card">
+
+                    <h3>💰 Salary Estimate</h3>
+
+                    <div class="salary">
+                        ₹4.5–7 LPA
+                    </div>
+
+                    <p>
+                        Estimated entry-level range
+                    </p>
+
+                </div>
+
+
+                <div class="dash-card">
+
+                    <h3>🏢 MNC Match</h3>
+
+                    <h2>Software Engineer</h2>
+
+                    <p>87% profile match</p>
+
+                    <br>
+
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Git</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+let student = {
+    name: "",
+    email: "",
+    college: "",
+    degree: "",
+    department: "",
+    year: "",
+    cgpa: "",
+    location: ""
+};
+
+let selectedSkills = [];
+let selectedInterests = [];
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page")
+        .forEach(page => page.classList.remove("active"));
+
+    document.getElementById(pageId)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if(pageId === "analysis") {
+        generateAnalysis();
+    }
+
+    if(pageId === "gap") {
+        generateSkillGap();
+    }
+
+    if(pageId === "mnc") {
+        generateMNC();
+    }
+
+    if(pageId === "roadmap") {
+        generateRoadmap();
+    }
+
+    if(pageId === "dashboard") {
+        updateDashboard();
+    }
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+function loginUser() {
+
+    let email =
+        document.getElementById("loginEmail").value;
+
+    if(email.trim() === "") {
+
+        alert("Please enter your email.");
+
+        return;
+    }
+
+    student.email = email;
+
+    alert("Login successful!");
+
+    showPage("profile");
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function saveProfile() {
+
+    student.name =
+        document.getElementById("name").value;
+
+    student.email =
+        document.getElementById("email").value ||
+        student.email;
+
+    student.college =
+        document.getElementById("college").value;
+
+    student.degree =
+        document.getElementById("degree").value;
+
+    student.department =
+        document.getElementById("department").value;
+
+    student.year =
+        document.getElementById("year").value;
+
+    student.cgpa =
+        document.getElementById("cgpa").value;
+
+    student.location =
+        document.getElementById("location").value;
+
+    if(student.name === "") {
+
+        alert("Please enter your name.");
+
+        return;
+    }
+
+    localStorage.setItem(
+        "student",
+        JSON.stringify(student)
+    );
+
+    alert("Profile saved successfully!");
+
+    showPage("skills");
+}
+
+
+/* =========================
+   SKILL CARD SELECTION
+========================= */
+
+document.addEventListener("change", function(event) {
+
+    if(event.target.type === "checkbox") {
+
+        let card =
+            event.target.closest(".skill-card");
+
+        if(card) {
+
+            if(event.target.checked) {
+                card.classList.add("selected");
+            } else {
+                card.classList.remove("selected");
+            }
+
+        }
+
+    }
+
+});
+
+
+/* =========================
+   SAVE SKILLS
+========================= */
+
+function saveSkills() {
+
+    selectedSkills = [];
+
+    document.querySelectorAll(
+        '#skills input[type="checkbox"]:checked'
+    ).forEach(input => {
+
+        selectedSkills.push(input.value);
+
+    });
+
+    if(selectedSkills.length === 0) {
+
+        alert("Please select at least one skill.");
+
+        return;
+    }
+
+    localStorage.setItem(
+        "skills",
+        JSON.stringify(selectedSkills)
+    );
+
+    alert(
+        selectedSkills.length +
+        " skills selected successfully!"
+    );
+
+    showPage("interests");
+}
+
+
+/* =========================
+   SAVE INTERESTS
+========================= */
+
+function saveInterests() {
+
+    selectedInterests = [];
+
+    document.querySelectorAll(
+        '#interests input[type="checkbox"]:checked'
+    ).forEach(input => {
+
+        selectedInterests.push(input.value);
+
+    });
+
+    if(selectedInterests.length === 0) {
+
+        alert("Please select at least one interest.");
+
+        return;
+    }
+
+    localStorage.setItem(
+        "interests",
+        JSON.stringify(selectedInterests)
+    );
+
+    alert("Interests saved successfully!");
+
+    showPage("analysis");
+}
+
+
+/* =========================
+   SKILL ANALYSIS
+========================= */
+
+function generateAnalysis() {
+
+    let container =
+        document.getElementById("skillAnalysis");
+
+    container.innerHTML = "";
+
+    let skills =
+        selectedSkills.length
+        ? selectedSkills
+        : JSON.parse(
+            localStorage.getItem("skills") || "[]"
+          );
+
+    selectedSkills = skills;
+
+    document.getElementById("skillCount")
+        .innerText = skills.length;
+
+    document.getElementById("interestCount")
+        .innerText = selectedInterests.length;
+
+    let score =
+        Math.min(95, 40 + skills.length * 5);
+
+    document.getElementById("overallScore")
+        .innerText = score + "%";
+
+
+    let levels = {
+        "HTML": 90,
+        "CSS": 85,
+        "JavaScript": 75,
+        "Python": 70,
+        "Java": 70,
+        "C++": 65,
+        "SQL": 75,
+        "React": 80,
+        "Node.js": 75,
+        "Git": 70,
+        "Machine Learning": 65,
+        "Data Analysis": 75,
+        "Communication": 90,
+        "Teamwork": 85,
+        "Leadership": 70,
+        "Problem Solving": 85
+    };
+
+
+    skills.forEach(skill => {
+
+        let level =
+            levels[skill] || 70;
+
+        container.innerHTML += `
+
+            <div class="skill-row">
+
+                <div class="skill-row-top">
+
+                    <span>${skill}</span>
+
+                    <strong>${level}%</strong>
+
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width:${level}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   INTERNSHIP DATABASE
+========================= */
+
+const internships = [
+
+    {
+        title: "Frontend Developer Intern",
+        company: "ABC Technologies",
+        skills: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React"
+        ],
+        duration: "3 Months",
+        mode: "Hybrid"
+    },
+
+    {
+        title: "Python Developer Intern",
+        company: "XYZ Solutions",
+        skills: [
+            "Python",
+            "SQL",
+            "Git"
+        ],
+        duration: "6 Months",
+        mode: "Remote"
+    },
+
+    {
+        title: "Data Analyst Intern",
+        company: "DataCorp",
+        skills: [
+            "Python",
+            "SQL",
+            "Data Analysis"
+        ],
+        duration: "4 Months",
+        mode: "Remote"
+    },
+
+    {
+        title: "AI / ML Intern",
+        company: "TechVision",
+        skills: [
+            "Python",
+            "Machine Learning",
+            "SQL"
+        ],
+        duration: "6 Months",
+        mode: "Hybrid"
+    },
+
+    {
+        title: "Full Stack Developer Intern",
+        company: "Innovate Labs",
+        skills: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Node.js",
+            "SQL"
+        ],
+        duration: "6 Months",
+        mode: "On-site"
+    },
+
+    {
+        title: "Software Testing Intern",
+        company: "QualitySoft",
+        skills: [
+            "Java",
+            "SQL",
+            "Git",
+            "Problem Solving"
+        ],
+        duration: "3 Months",
+        mode: "Hybrid"
+    }
+
+];
+
+
+/* =========================
+   INTERNSHIP MATCHING
+========================= */
+
+function calculateMatch(requiredSkills) {
+
+    if(selectedSkills.length === 0) {
+        return 0;
+    }
+
+    let matched =
+        requiredSkills.filter(skill =>
+            selectedSkills.includes(skill)
+        );
+
+    return Math.round(
+        (matched.length /
+        requiredSkills.length) * 100
+    );
+
+}
+
+
+function generateMatches() {
+
+    let container =
+        document.getElementById("internshipResults");
+
+    let results =
+        internships.map(internship => {
+
+            return {
+                ...internship,
+                match:
+                    calculateMatch(
+                        internship.skills
+                    )
+            };
+
+        });
+
+    results.sort(
+        (a,b) => b.match - a.match
+    );
+
+    container.innerHTML = "";
+
+    results.forEach(internship => {
+
+        let skillTags =
+            internship.skills.map(skill =>
+                `<span class="tag">${skill}</span>`
+            ).join("");
+
+        container.innerHTML += `
+
+            <div class="card">
+
+                <div style="font-size:35px;">
+                    💼
+                </div>
+
+                <h3>${internship.title}</h3>
+
+                <p>
+                    ${internship.company}
+                </p>
+
+                <div class="match-score">
+                    ${internship.match}% Match
+                </div>
+
+                <p>
+                    📅 ${internship.duration}<br>
+                    🌍 ${internship.mode}
+                </p>
+
+                <div style="margin-top:12px;">
+                    ${skillTags}
+                </div>
+
+                <br>
+
+                <button class="primary-btn"
+                        onclick="showPage('gap')">
+                    View Skill Gap
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   SKILL GAP
+========================= */
+
+function generateSkillGap() {
+
+    let existing =
+        document.getElementById("existingSkills");
+
+    let missing =
+        document.getElementById("missingSkills");
+
+    existing.innerHTML = "";
+    missing.innerHTML = "";
+
+    selectedSkills.forEach(skill => {
+
+        existing.innerHTML +=
+            `<span class="tag"
+                   style="background:#dcfce7;color:#166534;">
+                ✓ ${skill}
+             </span>`;
+
+    });
+
+
+    let commonSkills = [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "SQL",
+        "Git",
+        "Python",
+        "Problem Solving",
+        "Communication"
+    ];
+
+    let missingSkills =
+        commonSkills.filter(
+            skill => !selectedSkills.includes(skill)
+        );
+
+    missingSkills.slice(0,6)
+        .forEach(skill => {
+
+            missing.innerHTML += `
+
+                <div class="alert warning">
+                    ⚠ ${skill}
+                </div>
+
+            `;
+
+        });
+
+}
+
+
+/* =========================
+   MNC DATABASE
+========================= */
+
+const mncJobs = [
+
+    {
+        company: "Microsoft",
+        job: "Software Engineer",
+        skills: [
+            "JavaScript",
+            "Python",
+            "SQL",
+            "Git"
+        ]
+    },
+
+    {
+        company: "Google",
+        job: "Software Developer",
+        skills: [
+            "Python",
+            "Java",
+            "SQL",
+            "Problem Solving"
+        ]
+    },
+
+    {
+        company: "Amazon",
+        job: "Cloud Software Engineer",
+        skills: [
+            "Java",
+            "Python",
+            "SQL",
+            "Git"
+        ]
+    },
+
+    {
+        company: "Accenture",
+        job: "Associate Software Engineer",
+        skills: [
+            "Java",
+            "SQL",
+            "Communication",
+            "Problem Solving"
+        ]
+    },
+
+    {
+        company: "Infosys",
+        job: "Systems Engineer",
+        skills: [
+            "Java",
+            "Python",
+            "SQL",
+            "Communication"
+        ]
+    },
+
+    {
+        company: "TCS",
+        job: "Graduate Engineer",
+        skills: [
+            "Java",
+            "SQL",
+            "Problem Solving",
+            "Communication"
+        ]
+    }
+
+];
+
+
+/* =========================
+   MNC MATCHING
+========================= */
+
+function generateMNC() {
+
+    let container =
+        document.getElementById("mncResults");
+
+    container.innerHTML = "";
+
+    let results =
+        mncJobs.map(job => {
+
+            return {
+                ...job,
+                match:
+                    calculateMatch(job.skills)
+            };
+
+        });
+
+    results.sort(
+        (a,b) => b.match - a.match
+    );
+
+
+    results.forEach(job => {
+
+        let tags =
+            job.skills.map(skill =>
+                `<span class="tag">${skill}</span>`
+            ).join("");
+
+        container.innerHTML += `
+
+            <div class="card">
+
+                <div style="font-size:35px;">
+                    🏢
+                </div>
+
+                <h3>${job.job}</h3>
+
+                <p>${job.company}</p>
+
+                <div class="match-score">
+                    ${job.match}% Match
+                </div>
+
+                <div>
+                    ${tags}
+                </div>
+
+                <br>
+
+                <button class="primary-btn">
+                    View Job
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   SALARY ESTIMATOR
+========================= */
+
+function estimateSalary() {
+
+    let domain =
+        document.getElementById("salaryDomain")
+        .value;
+
+    let experience =
+        Number(
+            document.getElementById("experience")
+            .value
+        );
+
+    let base = {
+
+        "Web Development": 4.5,
+
+        "Data Science": 5.0,
+
+        "Artificial Intelligence": 5.5,
+
+        "Cyber Security": 4.8,
+
+        "Cloud Computing": 5.2,
+
+        "Software Testing": 4.0
+
+    };
+
+
+    let minimum =
+        base[domain] + experience * 0.8;
+
+    let maximum =
+        minimum + 2.5;
+
+
+    document.getElementById("salaryResult")
+        .innerHTML = `
+
+            <div class="salary">
+                ₹${minimum.toFixed(1)}
+                –
+                ₹${maximum.toFixed(1)} LPA
+            </div>
+
+            <p style="color:#6b7280;margin-top:10px;">
+                Estimated range for ${domain}.
+            </p>
+
+            <div class="alert warning"
+                 style="margin-top:20px;">
+                This is a project estimate only.
+                Actual salary varies by company,
+                location, skills and experience.
+            </div>
+
+        `;
+
+}
+
+
+/* =========================
+   CAREER ROADMAP
+========================= */
+
+function generateRoadmap() {
+
+    let container =
+        document.getElementById("roadmapContent");
+
+    let interest =
+        selectedInterests[0] ||
+        "Web Development";
+
+
+    let steps = [];
+
+
+    if(interest === "Data Science") {
+
+        steps = [
+
+            ["Learn Python",
+             "Build strong programming fundamentals."],
+
+            ["Learn Statistics",
+             "Understand probability and statistics."],
+
+            ["Learn SQL",
+             "Work with databases and queries."],
+
+            ["Learn Pandas & NumPy",
+             "Analyze and manipulate data."],
+
+            ["Learn Machine Learning",
+             "Build predictive models."],
+
+            ["Build Projects",
+             "Create real-world data science projects."],
+
+            ["Apply for Internships",
+             "Start applying for Data Science internships."]
+
+        ];
+
+    } else {
+
+        steps = [
+
+            ["HTML & CSS",
+             "Build strong web development fundamentals."],
+
+            ["JavaScript",
+             "Learn programming and browser interactions."],
+
+            ["React",
+             "Build modern frontend applications."],
+
+            ["Git & GitHub",
+             "Learn version control and collaboration."],
+
+            ["Node.js",
+             "Learn backend development."],
+
+            ["SQL / Database",
+             "Understand data storage and queries."],
+
+            ["Build Projects",
+             "Create 2–3 strong portfolio projects."],
+
+            ["Apply for Internships",
+             "Start applying for suitable internships."],
+
+            ["Prepare for MNC Jobs",
+             "Practice coding, aptitude and interviews."]
+
+        ];
+
+    }
+
+
+    container.innerHTML = "";
+
+    steps.forEach((step,index) => {
+
+        container.innerHTML += `
+
+            <div class="road-step">
+
+                <div class="road-number">
+                    ${index + 1}
+                </div>
+
+                <div class="road-content">
+
+                    <h3>${step[0]}</h3>
+
+                    <p>${step[1]}</p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   FINAL DASHBOARD
+========================= */
+
+function updateDashboard() {
+
+    let savedStudent =
+        JSON.parse(
+            localStorage.getItem("student") || "{}"
+        );
+
+    if(savedStudent.name) {
+        student = savedStudent;
+    }
+
+    document.getElementById("dashboardName")
+        .innerText =
+        student.name || "Student";
+
+
+    let score =
+        Math.min(
+            95,
+            40 + selectedSkills.length * 5
+        );
+
+
+    document.getElementById("dashScore")
+        .innerText = score + "%";
+
+
+    document.getElementById("dashSkills")
+        .innerText =
+        selectedSkills.length;
+
+}
+
+
+/* =========================
+   LOAD SAVED DATA
+========================= */
+
+window.addEventListener("load", function() {
+
+    let savedStudent =
+        localStorage.getItem("student");
+
+    let savedSkills =
+        localStorage.getItem("skills");
+
+    let savedInterests =
+        localStorage.getItem("interests");
+
+
+    if(savedStudent) {
+
+        student =
+            JSON.parse(savedStudent);
+
+        document.getElementById("name").value =
+            student.name || "";
+
+        document.getElementById("email").value =
+            student.email || "";
+
+        document.getElementById("college").value =
+            student.college || "";
+
+        document.getElementById("cgpa").value =
+            student.cgpa || "";
+
+        document.getElementById("location").value =
+            student.location || "";
+
+    }
+
+
+    if(savedSkills) {
+
+        selectedSkills =
+            JSON.parse(savedSkills);
+
+    }
+
+
+    if(savedInterests) {
+
+        selectedInterests =
+            JSON.parse(savedInterests);
+
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>
